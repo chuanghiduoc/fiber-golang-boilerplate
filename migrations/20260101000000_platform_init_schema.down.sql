@@ -21,6 +21,12 @@ DROP TABLE feature_flags;
 
 -- owner: files
 DROP TABLE files;
+DROP TABLE files_storage_usage;
+-- The storage-usage trigger functions depend on neither table in the catalog
+-- (only in their bodies), so they outlive both drops and go last.
+DROP FUNCTION files_storage_usage_after_insert();
+DROP FUNCTION files_storage_usage_after_update();
+DROP FUNCTION files_storage_usage_after_delete();
 
 -- owner: apikeys
 DROP TABLE api_key_scopes;

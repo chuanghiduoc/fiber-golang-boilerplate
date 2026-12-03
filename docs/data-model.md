@@ -13,15 +13,12 @@ file's `-- owner:` sections, in order:
 | `platform` | `scheduler_leases`, `scheduler_runs` |
 | `platform` | `audit_events` and its append-only triggers |
 | `apikeys` | `api_keys`, `api_key_scopes` |
-| `files` | `files` |
+| `files` | `files`, `files_storage_usage` (and the counters' trigger functions) |
 | `features` | `feature_flags`, `feature_flag_targets` |
 | `notifications` | `notifications`, `notification_preferences` |
 | `webhooks` | every `webhook_*` table |
 
 The down file drops exactly what the up file created, leaving an empty schema.
-`files_storage_usage` is added later by
-`migrations/20261029100000_files_storage_usage.{up,down}.sql`, which computes
-the per-user counters and owns the corresponding down migration.
 Every table has exactly one owner, and a migration file or section may only
 create its owner's tables; modules read
 other modules' data through contracts, never through SQL (both enforced by
