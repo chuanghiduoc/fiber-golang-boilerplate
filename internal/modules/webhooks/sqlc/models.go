@@ -75,9 +75,9 @@ type WebhookEvent struct {
 	ActorID     uuid.NullUUID      `json:"actor_id"`
 	OccurredAt  pgtype.Timestamptz `json:"occurred_at"`
 	Payload     []byte             `json:"payload"`
-	CreatedAt   pgtype.Timestamptz `json:"created_at"`
 	// Users whose data this outbound event concerns; used by privacy export/erasure.
-	SubjectUserIds []uuid.UUID `json:"subject_user_ids"`
+	SubjectUserIds []uuid.UUID        `json:"subject_user_ids"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
 }
 
 type WebhookInboundEvent struct {

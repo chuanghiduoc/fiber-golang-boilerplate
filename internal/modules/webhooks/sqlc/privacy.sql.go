@@ -258,7 +258,7 @@ matched_events AS (
     SELECT DISTINCT tenant_id, event_id, occurred_at
     FROM candidate_events
 )
-SELECT e.tenant_id, e.event_id, e.event_type, e.data_version, e.actor_type, e.actor_id, e.occurred_at, e.payload, e.created_at, e.subject_user_ids
+SELECT e.tenant_id, e.event_id, e.event_type, e.data_version, e.actor_type, e.actor_id, e.occurred_at, e.payload, e.subject_user_ids, e.created_at
 FROM webhook_events e
 JOIN matched_events m ON m.tenant_id = e.tenant_id AND m.event_id = e.event_id
 WHERE e.tenant_id = $1::uuid
@@ -300,8 +300,8 @@ func (q *Queries) ListUserWebhookEvents(ctx context.Context, arg ListUserWebhook
 			&i.ActorID,
 			&i.OccurredAt,
 			&i.Payload,
-			&i.CreatedAt,
 			&i.SubjectUserIds,
+			&i.CreatedAt,
 		); err != nil {
 			return nil, err
 		}
